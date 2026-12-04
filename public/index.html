@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Genom tian – räkna genom tian, matematik FK–2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-04">
+<meta name="description" content="Räkna plus och minus genom tian: fyll tian först, lägg sedan till resten. Tre nivåer med plus, minus och jämna tiotal, förinspelad röst och inga ord att läsa under spelet.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Genom tian</h1>
+    <p class="starttext">Kotten räknar 8 + 5. Först fyller barnet tian: 8 + 2 = 10. Sedan läggs resten till: 10 + 3 = 13. Två tryck per uppgift, och tian ritas som en ram med tio rutor som fylls på. Nivå 1 är plus, nivå 2 minus och nivå 3 avrundar till ett jämnt tiotal.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Förskoleklass och åk 1–3. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, matematik åk 1–3:</strong> ”Metoder för beräkningar med naturliga tal, vid huvudräkning, överslagsräkning och skriftlig beräkning. Användning av digitala verktyg vid beräkningar.” (MA.1-3.1.7)</p>
+      <p>Appen tränar en namngiven huvudräkningsmetod: att gå genom tian. Barnet fyller först tian (8 + 2 = 10) och lägger sedan till resten (10 + 3 = 13), i stället för att räkna på fingrarna. Nivå 2 gör samma sak baklänges vid subtraktion (15 − 5 = 10, 10 − 3 = 7), och nivå 3 avrundar till ett jämnt tiotal (38 + 2 = 40, 40 + 5 = 45) – samma metod, större tal.</p>
+      <p>Allt ritas i koden: tian är en ram med tio rutor, och prickarna fylls på eller tas bort medan barnet svarar, så att metoden syns i stället för att bara stå som en regel. Instruktionen sägs med förinspelad röst, och förklaringen skrivs också ut under uppgiften så att appen fungerar med ljudet avstängt. Ett fel kostar ingen stjärna men heller inget annat: barnet får en ny chans på samma steg, och efter två fel pulserar rätt kort. Stjärnan delas bara ut när båda stegen blir rätt på första försöket.</p>
+      <p>Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn. Appen fungerar offline när den väl är laddad.</p>
+      <p class="rost">Röst: omni (Shipholms rösttjänst).</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-04</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <canvas id="duk" role="img" aria-label="Räkneuppgift: en ram med tio rutor och tre talkort"></canvas>
+  <p id="talt" class="sr" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Spela igen">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
