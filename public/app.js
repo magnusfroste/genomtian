@@ -414,9 +414,9 @@ function step(ms) {
     S.t += ms;
   } else if (S.fas === 'ratt') {
     S.t += ms;
-    /* vänta in den inspelade förklaringen innan nästa uppgift */
-    const spelar = window.__rostSpelar && window.__rostSpelar();
-    if (S.t > 1400 && (!spelar || S.t > 9000)) { S.t = 0; nasta(); }
+    /* vänta in den inspelade förklaringen (och det som väntar i kön) innan nästa uppgift */
+    const spelar = window.__rostTyst && !window.__rostTyst();
+    if (S.t > 1400 && (!spelar || S.t > 30000)) { S.t = 0; nasta(); }
   }
 }
 
